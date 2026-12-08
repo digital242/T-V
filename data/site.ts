@@ -112,13 +112,13 @@ export const mission =
   "To provide superior non-metallic products and innovative solutions specifically designed for industries operating in corrosive environments. We are dedicated to excellence in product performance, superior quality, timely delivery while fostering a culture of integrity and collaboration to create lasting value for our stakeholders and contribute positively to the environment and society.";
 
 export const aboutText = [
-  "THERMODRAIN® is the composites brand of Thermoset Poly Products (I) Pvt. Ltd., founded in 1993 by Chairman Jitendra Shah with FRP tanks and vessels. Over 32+ years we have grown into a manufacturer of FRP/GRP infrastructure and process products, certified to ISO 9001:2015 and BS EN 124, and exporting to 10+ countries through 35+ distributors.",
+  "THERMODRAIN® is the composites brand of Thermoset Poly Products (I) Pvt. Ltd., fighting corrosion since 1967, led by Chairman Jitendra Shah, starting with FRP tanks and vessels. Over 59 years we have grown into a manufacturer of FRP/GRP infrastructure and process products, certified to ISO 9001:2015 and BS EN 124, and exporting to 10+ countries through 35+ distributors.",
   "THERMODRAIN® Process Systems brings that same engineering discipline to corrosive industrial applications: storage tanks, reaction vessels, piping, ducting, scrubbing systems and fluoropolymer linings that offer a reliable alternative to easily corroding steel and a cost-effective substitute for expensive exotic metals.",
 ];
 
 export const aboutFacts = [
-  { value: "1993", label: "Founded" },
-  { value: "32+", label: "Years" },
+  { value: "1967", label: "Founded" },
+  { value: "59", label: "Years" },
   { value: "10+", label: "Export countries" },
   { value: "35+", label: "Distributors" },
 ];

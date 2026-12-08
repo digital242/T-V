@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "About Us | THERMODRAIN Tanks & Vessels",
   description:
-    "THERMODRAIN® is the composites brand of Thermoset Poly Products (I) Pvt. Ltd., founded in 1993 with FRP tanks and vessels, now exporting to 10+ countries.",
+    "THERMODRAIN® is the composites brand of Thermoset Poly Products (I) Pvt. Ltd., fighting corrosion since 1967 with FRP tanks and vessels, now exporting to 10+ countries.",
   path: "/about",
 });
 
@@ -30,7 +30,7 @@ export default function AboutPage() {
       <header className="wrap grid-12 mt-10 gap-y-6 lg:mt-14">
         <div className="col-span-12 lg:col-span-4">
           <h1>About us</h1>
-          <p className="caption mt-4">Fighting corrosion since [CONFIRM: year]</p>
+          <p className="caption mt-4">Fighting corrosion since 1967</p>
         </div>
         <div className="col-span-12 space-y-5 lg:col-span-7 lg:col-start-6 lg:pt-3">
           <p className="lead">{aboutText[0]}</p>
