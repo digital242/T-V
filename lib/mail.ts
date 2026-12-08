@@ -4,7 +4,7 @@ import type { StoredFile } from "./storage";
 export const RFQ_TO = process.env.RFQ_TO || "info@thermodraintanksandvessels.com";
 
 export function mailConfigured() {
-  return Boolean(process.env.SMTP_HOST);
+  return Boolean((process.env.SMTP_HOST || "").trim());
 }
 
 /** Staging/testing only: accept submissions and log them instead of emailing. */
@@ -18,16 +18,32 @@ export function logOnly() {
  */
 function fromAddress() {
   if (process.env.MAIL_FROM) return process.env.MAIL_FROM;
-  if (process.env.SMTP_USER) return `"THERMODRAIN Tanks & Vessels" <${process.env.SMTP_USER}>`;
+  if (env("SMTP_USER")) return `"THERMODRAIN Tanks & Vessels" <${env("SMTP_USER")}>`;
   return RFQ_TO;
 }
 
+const env = (k: string) => (process.env[k] || "").trim();
+
+/** Non-secret connection settings, for error logs. */
+export function smtpSummary() {
+  const port = Number(env("SMTP_PORT") || 587);
+  return `host=${env("SMTP_HOST")} port=${port} secure=${smtpSecure(port)} user=${env("SMTP_USER")}`;
+}
+
+/** Port 465 always needs SSL from the first byte; other ports use STARTTLS unless SMTP_SECURE is true. */
+function smtpSecure(port: number) {
+  return port === 465 || /^(true|1|yes)$/i.test(env("SMTP_SECURE"));
+}
+
 function transport() {
+  const port = Number(env("SMTP_PORT") || 587);
   return nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: process.env.SMTP_SECURE === "true",
-    auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+    host: env("SMTP_HOST"),
+    port,
+    secure: smtpSecure(port),
+    connectionTimeout: 15000,
+    greetingTimeout: 15000,
+    auth: env("SMTP_USER") ? { user: env("SMTP_USER"), pass: env("SMTP_PASS") } : undefined,
   });
 }
 
