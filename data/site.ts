@@ -1,7 +1,7 @@
 // Site-wide copy and facts. Everything here is taken verbatim from the
 // website brief (section 6). Do not add claims that are not in the brief.
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.thermodrain-tanks.com").replace(/\/$/, ""); // [CONFIRM: production domain]
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://thermodraintanksandvessels.com").replace(/\/$/, ""); // live on Hostinger since 8 Dec 2026
 
 export const brand = {
   name: "THERMODRAIN® Tanks & Vessels",
