@@ -31,7 +31,7 @@ export default function ContactForm() {
     }
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", { method: "POST", body: fd });
+      const res = await fetch("/enquiry/contact", { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         track("contact_submit");

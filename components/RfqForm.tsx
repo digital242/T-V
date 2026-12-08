@@ -54,7 +54,7 @@ export default function RfqForm() {
     setStatus("sending");
     setServerMsg("");
     try {
-      const res = await fetch("/api/rfq", { method: "POST", body: fd });
+      const res = await fetch("/enquiry/rfq", { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         track("rfq_submit", { product_type: String(fd.get("product")), moc: String(fd.get("moc") || "") });

@@ -29,7 +29,7 @@ client still has to confirm before launch.
 | `data/site.ts` | Brand, contact details, markets, standards, vision/mission, about copy. |
 | `data/image-meta.ts` | Generated (`npm run images:meta`): native size + blur placeholder for each image in `public/images`. Re-run after adding images. |
 | `components/` | Header (mega-menu, mobile menu), Footer, RefSetBlock (photo grid + spec table + lightbox), ProjectsGallery (filter tabs), SetTabs, RfqForm, … |
-| `app/api/rfq`, `app/api/contact` | Form handlers: honeypot, rate limit, validation, optional S3 upload, email + auto-reply. |
+| `app/enquiry/rfq`, `app/enquiry/contact` | Form handlers (not under `/api/`: Hostinger reserves that path): honeypot, rate limit, validation, optional S3 upload, email + auto-reply. |
 | `lib/og.tsx` + `opengraph-image.tsx` files | 1200×630 social images built from each page's hero photo with the logo on a white strip. |
 
 ## Motion
