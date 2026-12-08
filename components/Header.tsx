@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Logo from "./Logo";
 import Img from "./Img";
 import { products } from "@/data/products";
-import { brochureHref, contact } from "@/data/site";
+import { brochureFileName, brochureHref, contact } from "@/data/site";
 
 const NAV = [
   { href: "/engineering", label: "Engineering" },
@@ -157,7 +157,7 @@ export default function Header() {
           <a href={`mailto:${contact.email}`} className="hover:text-navy">
             {contact.email}
           </a>
-          <a href={brochureHref} data-track="download_brochure" className="font-semibold text-navy hover:underline">
+          <a href={brochureHref} download={brochureFileName} data-track="download_brochure" className="font-semibold text-navy hover:underline">
             Download brochure (PDF)
           </a>
         </div>
@@ -334,7 +334,7 @@ export default function Header() {
             <a href={`mailto:${contact.email}`} className="text-link break-all">
               {contact.email}
             </a>
-            <a href={brochureHref} data-track="download_brochure" className="text-link">
+            <a href={brochureHref} download={brochureFileName} data-track="download_brochure" className="text-link">
               Download brochure (PDF)
             </a>
           </div>

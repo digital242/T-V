@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
         ],
       },
+      {
+        // The brochure always downloads, even if the link is opened directly.
+        source: "/downloads/thermodrain-process-systems-capabilities.pdf",
+        headers: [{ key: "Content-Disposition", value: 'attachment; filename="THERMODRAIN-Process-Systems-Capabilities.pdf"' }],
+      },
     ];
   },
 };

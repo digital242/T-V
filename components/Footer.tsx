@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Logo from "./Logo";
 import { products } from "@/data/products";
-import { brand, brochureHref, contact } from "@/data/site";
+import { brand, brochureFileName, brochureHref, contact } from "@/data/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -71,7 +71,7 @@ export default function Footer() {
                   </li>
                 ))}
                 <li>
-                  <a href={brochureHref} data-track="download_brochure" className="hover:text-white hover:underline">
+                  <a href={brochureHref} download={brochureFileName} data-track="download_brochure" className="hover:text-white hover:underline">
                     Download brochure (PDF)
                   </a>
                 </li>
