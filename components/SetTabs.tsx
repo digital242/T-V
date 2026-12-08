@@ -44,8 +44,11 @@ export default function SetTabs({ sets }: { sets: { id: string; title: string }[
   }, [sets]);
 
   // Keep the active tab visible when the bar scrolls sideways on phones.
+  // Only the tab strip scrolls sideways; the page itself must never move here.
   useEffect(() => {
-    refs.current[index]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    const tab = refs.current[index];
+    const strip = tab?.closest("ul");
+    if (tab && strip) strip.scrollTo({ left: Math.max(0, tab.offsetLeft - 24), behavior: "smooth" });
   }, [index]);
 
   const go = (e: React.MouseEvent, id: string) => {
