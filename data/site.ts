@@ -34,7 +34,7 @@ export const contact = {
   mapQuery: "24 High, TTC MIDC, Nerul, Navi Mumbai 400706",
 };
 
-export const brochureHref = "/downloads/thermodrain-process-systems-capabilities.pdf"; // [CONFIRM file]
+export const brochureHref = "/downloads/thermodrain-process-systems-capabilities.pdf"; // 39-page capabilities brochure (supplied 8 Dec 2026)
 
 export const overview =
   "THERMODRAIN® Process Systems is a global company with a presence across multiple continents, offering a wide range of solutions under one roof for the chemical and emerging sectors, including solar and semiconductors. Additionally, we offer value-added services to our clients, including comprehensive analyses such as Finite Element Analysis (FEA) and Computational Fluid Dynamics (CFD).";

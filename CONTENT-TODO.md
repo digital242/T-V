@@ -7,10 +7,9 @@ Everything on the site comes from the website brief. The items below are flagged
 
 | Item | Where it appears | Note |
 |---|---|---|
-| Heritage year, "Fighting corrosion since [CONFIRM: year]" | About page, under the H1 (`app/about/page.tsx`) | THERMODRAIN was founded in 1993; the original process-equipment brochure says 1967. Replace the placeholder once confirmed. |
+| Heritage year, "Fighting corrosion since [CONFIRM: year]" | About page, under the H1 (`app/about/page.tsx`) | THERMODRAIN was founded in 1993; the original process-equipment brochure and the new capabilities brochure (`public/downloads/`) both say "since 1967". Replace the placeholder once confirmed. |
 | Process-equipment facts: 500+ skilled and DVS-certified staff, 64,000 m² manufacturing facility, supplies to 39 countries | Not published | Confirm whether these belong to this business. If yes, add them to `aboutFacts` in `data/site.ts`. `about_world-map-supplies.jpg` is held back for the same reason. |
 | DVS and WRAS certificates held in the current company name | Footer, Engineering page, home credentials strip | Confirm before publishing. |
-| Brochure PDF | Header utility bar, mobile menu, footer → `/downloads/thermodrain-process-systems-capabilities.pdf` | File not supplied. Add it to `public/downloads/`. |
 | Production domain | `NEXT_PUBLIC_SITE_URL` (canonical URLs, sitemap, JSON-LD, OG) | Placeholder default in `data/site.ts`. |
 | Google Analytics 4 measurement ID | `NEXT_PUBLIC_GA_ID` | Analytics are off until set. |
 | SMTP account for RFQ / contact emails | `SMTP_*`, `MAIL_FROM` env vars | Production refuses submissions (with a message to email directly) until SMTP is configured. |
