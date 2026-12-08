@@ -168,11 +168,27 @@ export const fea = {
 export const siteWorkText =
   "We focus on the manufacturing and installation of tanks and equipment customized to fit our customers' unique requirements at their sites. Our offerings go beyond installation; we provide thorough annual maintenance contracts to guarantee the optimal performance and durability of both tanks and equipment. Additionally, we manage on-site piping and ducting installations, ensuring all components integrate smoothly. Our dedicated team is committed to delivering top-quality solutions and outstanding service at every stage, from the initial consultation through to ongoing support.";
 
-export const clientSheets = [
-  { file: "clients_logo-sheet-1.png", alt: "Client logos by market: phosphoric, bromine & derivatives, chemical & speciality chemical, chlor alkali" },
-  { file: "clients_logo-sheet-2.png", alt: "Client logos by market: fertilizer & pesticides, dyes & pigments, sulphuric, original equipment manufacturers" },
-  { file: "clients_logo-sheet-3.png", alt: "Client logos by market: steel, viscose & fibre, pulp & paper, water treatment & desalination, oil, catalyst" },
-  { file: "clients_logo-sheet-4.png", alt: "Client logos by market: surfactants & sulfonation, ion exchange resins, mineral processing & mining, pharmaceutical, consultants and EPC contractors" },
+/** Client logos, one block per market (cropped from the four logo sheets in the asset pack). */
+export const clientGroups: { title: string; file: string }[] = [
+  { title: "Phosphoric", file: "clients/phosphoric.png" },
+  { title: "Bromine & derivatives", file: "clients/bromine-derivatives.png" },
+  { title: "Chemical & speciality chemical", file: "clients/chemical-speciality-chemical.png" },
+  { title: "Chlor-alkali", file: "clients/chlor-alkali.png" },
+  { title: "Fertilizer & pesticides", file: "clients/fertilizer-pesticides.png" },
+  { title: "Dyes & pigments", file: "clients/dyes-pigments.png" },
+  { title: "Sulphuric", file: "clients/sulphuric.png" },
+  { title: "Original equipment manufacturers", file: "clients/original-equipment-manufacturers.png" },
+  { title: "Steel", file: "clients/steel.png" },
+  { title: "Viscose & fibre", file: "clients/viscose-fibre.png" },
+  { title: "Pulp & paper", file: "clients/pulp-paper.png" },
+  { title: "Water treatment & desalination", file: "clients/water-treatment-desalination.png" },
+  { title: "Oil", file: "clients/oil.png" },
+  { title: "Catalyst", file: "clients/catalyst.png" },
+  { title: "Surfactants & sulphonation", file: "clients/surfactants-sulphonation.png" },
+  { title: "Ion exchange resins", file: "clients/ion-exchange-resins.png" },
+  { title: "Mineral processing & mining", file: "clients/mineral-processing-mining.png" },
+  { title: "Pharmaceutical", file: "clients/pharmaceutical.png" },
+  { title: "Consultants & EPC contractors", file: "clients/consultants-epc-contractors.png" },
 ];
 
 export const rfqLine =

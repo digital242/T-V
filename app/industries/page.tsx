@@ -1,7 +1,7 @@
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import RfqBand from "@/components/RfqBand";
-import { clientSheets, markets } from "@/data/site";
+import { clientGroups, markets } from "@/data/site";
 import { meta } from "@/lib/img";
 import { pageMeta } from "@/lib/seo";
 
@@ -31,21 +31,23 @@ export default function IndustriesPage() {
         <div className="border-t border-navy pt-6">
           <h2 id="clients-title">Our clients</h2>
         </div>
-        <div className="mx-auto mt-10 max-w-[1100px] space-y-16">
-          {clientSheets.map((c) => {
-            const m = meta(c.file);
+        <div className="mx-auto mt-10 max-w-[1100px] space-y-14">
+          {clientGroups.map((g) => {
+            const m = meta(g.file);
             return (
-              <Image
-                key={c.file}
-                src={m.src}
-                alt={c.alt}
-                width={m.width}
-                height={m.height}
-                sizes="(max-width: 1148px) 100vw, 1100px"
-                placeholder="blur"
-                blurDataURL={m.blur}
-                className="h-auto w-full"
-              />
+              <section key={g.file} data-reveal aria-label={`Clients: ${g.title}`}>
+                <h3 className="border-b border-rule pb-3 text-[18px]">{g.title}</h3>
+                <Image
+                  src={m.src}
+                  alt={`Client logos: ${g.title}`}
+                  width={m.width}
+                  height={m.height}
+                  sizes="(max-width: 1148px) 100vw, 1100px"
+                  placeholder="blur"
+                  blurDataURL={m.blur}
+                  className="mt-5 h-auto w-full"
+                />
+              </section>
             );
           })}
         </div>

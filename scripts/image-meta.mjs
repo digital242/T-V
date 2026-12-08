@@ -5,7 +5,12 @@ import { readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = join(process.cwd(), "public/images");
-const files = readdirSync(dir).filter((f) => /\.(jpe?g|png)$/i.test(f)).sort();
+const isImg = (f) => /\.(jpe?g|png)$/i.test(f);
+// Top-level images plus the per-category client logo crops in /clients.
+const files = [
+  ...readdirSync(dir).filter(isImg),
+  ...readdirSync(join(dir, "clients")).filter(isImg).map((f) => `clients/${f}`),
+].sort();
 const out = {};
 for (const f of files) {
   const img = sharp(join(dir, f));
