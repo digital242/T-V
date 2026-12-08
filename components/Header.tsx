@@ -27,6 +27,27 @@ export default function Header() {
   const mobilePanel = useRef<HTMLDivElement>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
 
+  // Reading progress: share of the page scrolled (0 → 1), written to --progress for the yellow line.
+  const headerRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        headerRef.current?.style.setProperty("--progress", String(max > 0 ? Math.min(1, window.scrollY / max) : 0));
+      });
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
+
   // Close menus on navigation
   useEffect(() => {
     setMegaOpen(false);
@@ -142,7 +163,8 @@ export default function Header() {
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 border-b border-rule bg-white">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-rule bg-white">
+        <span aria-hidden="true" className="scroll-progress" />
         <div className="wrap flex h-[72px] items-center justify-between gap-6">
           <Link href="/" aria-label="THERMODRAIN Tanks & Vessels, home" className="shrink-0">
             <Logo width={156} />
@@ -234,7 +256,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link href="/rfq" className="btn btn-primary hidden sm:inline-flex">
+            <Link href="/rfq" data-magnetic className="btn btn-primary hidden sm:inline-flex">
               Request a quote
             </Link>
             <button

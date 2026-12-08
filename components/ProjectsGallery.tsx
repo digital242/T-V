@@ -95,7 +95,7 @@ export default function ProjectsGallery({ cards, filters }: { cards: ProjectCard
             const cut = isCutout(c.image);
             return (
               <li key={c.key} className="card-in" style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
-                <Link href={c.href} className="group block">
+                <Link href={c.href} data-cursor="Open" className="group block">
                   <div className="relative">
                     {c.no && (
                       <span className="fig-tag" aria-hidden="true">

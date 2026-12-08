@@ -47,6 +47,18 @@ plain-language comments. It is switched off for `prefers-reduced-motion`.
   photos cross-fade in the lightbox. The home hero has a short entrance animation; the headline only
   slides, so LCP is not delayed.
 
+### Cursor and hover effects
+
+These run only on desktops with a mouse, and not with reduced motion. The normal cursor stays visible.
+
+- **Follower ring** (`components/CursorFX.tsx`): grows over links, hides over form fields and buttons.
+  Over elements with `data-cursor="View"` (or "Open") it becomes a navy disc with that word.
+- **Magnetic buttons:** add `data-magnetic` to make an element lean toward the pointer.
+- **Parallax:** put a `.parallax-layer` inside a `data-parallax` box; the layer drifts against the
+  mouse. Add the class `small` to the box for a gentler drift.
+- **Buttons:** yellow fills in from the left on hover and the text turns navy (pure CSS, `.btn::before`).
+- **Reading progress:** a yellow line under the header grows as you scroll.
+
 ## Forms
 
 - RFQ attachments are limited to PDF, DWG, DXF, XLSX and JPG, up to 25 MB in total.

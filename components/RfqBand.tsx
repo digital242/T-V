@@ -14,7 +14,7 @@ export default function RfqBand({ product }: { product?: string }) {
           <p className="lead mt-4 max-w-[56ch] text-white/85">{rfqLine}</p>
         </div>
         <div data-reveal style={{ "--reveal-i": 2 } as React.CSSProperties} className="col-span-12 lg:col-span-4 lg:col-start-9 lg:justify-self-end">
-          <Link href={href} className="btn btn-light">
+          <Link href={href} data-magnetic className="btn btn-light">
             Request a quote
             <span aria-hidden="true" className="btn-arrow">→</span>
           </Link>

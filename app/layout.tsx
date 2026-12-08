@@ -7,6 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import Analytics from "@/components/Analytics";
 import JsonLd from "@/components/JsonLd";
 import RevealObserver from "@/components/RevealObserver";
+import CursorFX from "@/components/CursorFX";
 import { SITE_URL } from "@/data/site";
 import { localBusinessLd, organizationLd } from "@/lib/seo";
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppButton />
         <Analytics />
         <RevealObserver />
+        <CursorFX />
         <JsonLd data={organizationLd} />
         <JsonLd data={localBusinessLd} />
       </body>

@@ -111,6 +111,7 @@ export default function RefSetBlock({
                     tileRefs.current[i] = el;
                   }}
                   type="button"
+                  data-cursor="View"
                   onClick={(e) => show(i, e.currentTarget)}
                   aria-label={`Enlarge photo: ${numbered ? `figure ${pad(item.no)}, ` : ""}${altFor(item)}`}
                   className={`group relative block w-full text-left ${highlight === i ? "pulse-ring" : ""}`}

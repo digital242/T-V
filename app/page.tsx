@@ -34,18 +34,29 @@ export default function Home() {
       <section className="relative" aria-labelledby="hero-title">
         {/* Photo slowly settles from a slight zoom: calm, "camera finding focus". */}
         <div className="hero-settle h-[46vh] min-h-[280px] overflow-hidden lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[70%]">
-          <Img
-            file="storage-tanks_01_sodium-hypochlorite-tank.jpg"
-            alt="Sodium hypochlorite tank, 100 m³, FRP, in the THERMODRAIN factory"
-            sizes="(max-width: 1024px) 100vw, 70vw"
-            ratio="auto"
-            priority
-            className="h-full"
-            position="60% 50%"
-          />
+          {/* data-parallax: the photo drifts gently against the mouse (CursorFX + .parallax-layer). */}
+          <div data-parallax className="relative h-full">
+            <div className="parallax-layer">
+              <Img
+                file="storage-tanks_01_sodium-hypochlorite-tank.jpg"
+                alt="Sodium hypochlorite tank, 100 m³, FRP, in the THERMODRAIN factory"
+                sizes="(max-width: 1024px) 100vw, 70vw"
+                ratio="auto"
+                priority
+                className="h-full"
+                position="60% 50%"
+              />
+            </div>
+            {/* Catalogue-style figure caption, matching the reference tables. */}
+            <p className="hero-rise absolute bottom-0 right-0 hidden bg-white px-4 py-2.5 text-[12px] leading-tight text-ink sm:block" style={{ "--d": "600ms" } as React.CSSProperties}>
+              <span className="tnum mr-2 font-semibold text-navy">Fig. 01</span>
+              Sodium hypochlorite tank · 100 m³ · FRP
+            </p>
+          </div>
         </div>
-        <div className="wrap relative flex lg:min-h-[max(80vh,640px)] lg:items-end">
-          <div className="-mt-10 w-full bg-white pr-0 pt-8 sm:-mt-16 sm:w-[88%] sm:pr-10 sm:pt-10 lg:mt-0 lg:w-[54%] lg:pb-0 lg:pr-14 lg:pt-12">
+        {/* The wrapper lets the mouse through (pointer-events-none) so the photo behind can react; the panel itself catches clicks. */}
+        <div className="wrap pointer-events-none relative flex lg:min-h-[max(80vh,640px)] lg:items-end">
+          <div className="pointer-events-auto -mt-10 w-full bg-white pr-0 pt-8 sm:-mt-16 sm:w-[88%] sm:pr-10 sm:pt-10 lg:mt-0 lg:w-[54%] lg:pb-0 lg:pr-14 lg:pt-12">
             {/* Text arrives in order: label, headline, subhead, buttons (--d = delay). */}
             <p className="label label-rule hero-rise">Tanks &amp; vessels</p>
             <h1 id="hero-title" className="hero-slide mt-5 lg:text-[52px]" style={{ "--d": "80ms" } as React.CSSProperties}>
@@ -55,7 +66,7 @@ export default function Home() {
               FRP, dual laminate and fluoropolymer-lined tanks, vessels, piping, ducting and scrubbers for corrosive industries.
             </p>
             <div className="hero-rise mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 pb-2" style={{ "--d": "340ms" } as React.CSSProperties}>
-              <Link href="/rfq" className="btn btn-primary">
+              <Link href="/rfq" data-magnetic className="btn btn-primary">
                 Request a quote
                 <span aria-hidden="true" className="btn-arrow">→</span>
               </Link>
@@ -96,9 +107,9 @@ export default function Home() {
           </div>
         </div>
         <ul data-reveal-stagger className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((p) => (
+          {products.map((p, i) => (
             <li key={p.slug}>
-              <ProductTile product={p} />
+              <ProductTile product={p} index={i + 1} />
             </li>
           ))}
         </ul>
@@ -161,7 +172,7 @@ export default function Home() {
             {highlights.map(({ p, item }, i) => (
               <li key={item.image} className="w-[78%] shrink-0 snap-start sm:w-[46%] lg:w-[calc((100%-48px)/3)]">
                 <figure>
-                  <Link href={`/products/${p.slug}`} className="group relative block">
+                  <Link href={`/products/${p.slug}`} data-cursor="Open" className="group relative block">
                     <span className="fig-tag" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>

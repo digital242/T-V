@@ -538,3 +538,180 @@ dialog.lightbox[open]::backdrop {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   Cursor and hover effects
+   ========================================================================== */
+
+/* 7. Buttons: yellow fills in from the left when the mouse is on them ------
+   How: a yellow layer (::before) sits behind the text, squashed to zero width.
+   On hover it stretches to full width, starting from the left edge.
+   The text turns navy so it reads clearly on yellow (contrast about 6.4:1). */
+.btn {
+  isolation: isolate; /* keeps the yellow layer behind the text */
+  overflow: hidden;
+  transition:
+    color 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: right center; /* on leave it shrinks away to the right */
+  transition: transform 420ms var(--ease-in-out);
+}
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left center; /* on enter it grows in from the left */
+}
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-light:hover,
+.btn-light:focus-visible {
+  color: var(--navy);
+}
+.btn-primary:hover {
+  background: var(--navy); /* cancel the older darker-navy hover */
+}
+.btn-light:hover {
+  background: #fff;
+}
+.btn:disabled::before {
+  display: none;
+}
+
+/* 8. Follower ring ------------------------------------------------------------
+   Drawn at the pointer position by CursorFX. Centred with negative margins. */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  pointer-events: none; /* never blocks clicks */
+  display: none;
+}
+.has-cursor-fx .cursor-ring {
+  display: block;
+}
+.cursor-ring::before {
+  /* The visible ring. Size and colour change by state; the outer box only moves. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--navy);
+  border-radius: 9999px;
+  opacity: 0.55;
+  transition:
+    transform 300ms var(--ease-out),
+    background-color 300ms var(--ease-out),
+    border-color 300ms var(--ease-out),
+    opacity 300ms var(--ease-out);
+}
+.cursor-ring[data-visible="false"]::before,
+.cursor-ring[data-state="hidden"]::before {
+  opacity: 0;
+  transform: scale(0.4);
+}
+/* Over links and buttons: grow and take a soft yellow fill. */
+.cursor-ring[data-state="hover"]::before {
+  transform: scale(1.5);
+  background: rgba(254, 203, 0, 0.25);
+  border-color: var(--yellow);
+  opacity: 1;
+}
+/* Over photos and cards: a navy disc with a word in it ("View", "Open"). */
+.cursor-ring[data-state="label"]::before {
+  transform: scale(2.4);
+  background: var(--navy);
+  border-color: var(--navy);
+  opacity: 0.92;
+}
+.cursor-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+.cursor-ring[data-state="label"] .cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Small squeeze on click. */
+.cursor-ring.is-pressed::before {
+  transform: scale(0.8);
+}
+.cursor-ring.is-pressed[data-state="label"]::before {
+  transform: scale(2.1);
+}
+
+/* 9. Magnetic elements glide back smoothly when the pointer leaves. */
+[data-magnetic] {
+  transition: transform 350ms var(--ease-out);
+  will-change: transform;
+}
+
+/* 10. Parallax: the layer drifts up to 14 px opposite the pointer.
+   --px / --py run from -0.5 to 0.5 (set by CursorFX), 0 at rest.
+   The layer is drawn 4% larger so its edges never show. */
+.parallax-layer {
+  height: 100%;
+  transform: translate3d(calc(var(--px, 0) * -28px), calc(var(--py, 0) * -20px), 0) scale(1.04);
+  transition: transform 700ms var(--ease-out);
+}
+[data-parallax].small .parallax-layer {
+  transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -10px), 0) scale(1.05);
+}
+
+/* 11. Reading progress: a yellow line under the header grows as you scroll. */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--yellow);
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+}
+
+/* 12. Product tile arrow slides right on hover. */
+.tile-arrow {
+  display: inline-block;
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 260ms var(--ease-out);
+  opacity: 0;
+  transform: translateX(-6px);
+}
+.group:hover .tile-arrow,
+.group:focus-visible .tile-arrow {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-layer {
+    transform: none !important;
+  }
+  .cursor-ring {
+    display: none !important;
+  }
+}
