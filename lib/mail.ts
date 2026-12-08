@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import type { StoredFile } from "./storage";
 
-export const RFQ_TO = process.env.RFQ_TO || "thermodrain@frpmanholecover.com";
+export const RFQ_TO = process.env.RFQ_TO || "info@thermodraintanksandvessels.com";
 
 export function mailConfigured() {
   return Boolean(process.env.SMTP_HOST);
@@ -14,7 +14,7 @@ export function logOnly() {
 
 /**
  * Sender address. Gmail only sends "from" the account that logs in, so by default
- * use SMTP_USER (e.g. digital@frpmanholecover.com) with the company name in front.
+ * use SMTP_USER (e.g. info@thermodraintanksandvessels.com) with the company name in front.
  */
 function fromAddress() {
   if (process.env.MAIL_FROM) return process.env.MAIL_FROM;
@@ -70,8 +70,8 @@ export async function sendNotification(opts: { subject: string; rows: [string, s
 export async function sendAutoReply(to: string, name: string, kind: "rfq" | "contact") {
   const body =
     kind === "rfq"
-      ? `Dear ${name},\n\nThank you for your request for quotation. Our engineering team has received your enquiry and will respond with a design and quotation.\n\nTHERMODRAIN® Tanks & Vessels\nA division of Thermoset Poly Products (I) Pvt. Ltd.\n+91 70216 50820 · thermodrain@frpmanholecover.com`
-      : `Dear ${name},\n\nThank you for contacting THERMODRAIN® Tanks & Vessels. We have received your message and will get back to you.\n\nTHERMODRAIN® Tanks & Vessels\nA division of Thermoset Poly Products (I) Pvt. Ltd.\n+91 70216 50820 · thermodrain@frpmanholecover.com`;
+      ? `Dear ${name},\n\nThank you for your request for quotation. Our engineering team has received your enquiry and will respond with a design and quotation.\n\nTHERMODRAIN® Tanks & Vessels\nA division of Thermoset Poly Products (I) Pvt. Ltd.\n+91 70216 50820 · info@thermodraintanksandvessels.com`
+      : `Dear ${name},\n\nThank you for contacting THERMODRAIN® Tanks & Vessels. We have received your message and will get back to you.\n\nTHERMODRAIN® Tanks & Vessels\nA division of Thermoset Poly Products (I) Pvt. Ltd.\n+91 70216 50820 · info@thermodraintanksandvessels.com`;
   if (!mailConfigured()) {
     console.info(`[mail:dev] Auto-reply to ${to}`);
     return;

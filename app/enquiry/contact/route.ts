@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
 
   if (process.env.NODE_ENV === "production" && !mailConfigured() && !logOnly()) {
-    return NextResponse.json({ ok: false, message: "Our contact form is temporarily unavailable. Please email thermodrain@frpmanholecover.com." }, { status: 503 });
+    return NextResponse.json({ ok: false, message: "Our contact form is temporarily unavailable. Please email info@thermodraintanksandvessels.com." }, { status: 503 });
   }
   try {
     await sendNotification({
@@ -40,7 +40,7 @@ export async function POST(req: Request) {
     await sendAutoReply(get("email"), get("name"), "contact").catch((e) => logError("[contact] auto-reply failed", e));
   } catch (e) {
     logError("[contact] delivery failed", e);
-    return NextResponse.json({ ok: false, message: "We could not send your message. Please email thermodrain@frpmanholecover.com." }, { status: 502 });
+    return NextResponse.json({ ok: false, message: "We could not send your message. Please email info@thermodraintanksandvessels.com." }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }

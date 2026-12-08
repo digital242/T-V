@@ -42,7 +42,7 @@ export default function ContactForm() {
         setStatus("error");
       }
     } catch {
-      setMsg("We could not reach the server. Please email thermodrain@frpmanholecover.com.");
+      setMsg("We could not reach the server. Please email info@thermodraintanksandvessels.com.");
       setStatus("error");
     }
   };

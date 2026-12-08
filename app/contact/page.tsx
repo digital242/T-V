@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "Contact | THERMODRAIN Tanks & Vessels",
   description:
-    "Contact THERMODRAIN Tanks & Vessels, Nerul, Navi Mumbai. Phone and WhatsApp +91 70216 50820, email thermodrain@frpmanholecover.com.",
+    "Contact THERMODRAIN Tanks & Vessels, Nerul, Navi Mumbai. Phone and WhatsApp +91 70216 50820, email info@thermodraintanksandvessels.com.",
   path: "/contact",
 });
 

@@ -28,7 +28,7 @@ export const contact = {
   phoneDisplay: "+91 70216 50820",
   phoneHref: "tel:+917021650820",
   whatsappHref: "https://wa.me/917021650820",
-  email: "thermodrain@frpmanholecover.com",
+  email: "info@thermodraintanksandvessels.com",
   parentSite: "https://www.frpmanholecover.com",
   parentSiteDisplay: "www.frpmanholecover.com",
   mapQuery: "24 High, TTC MIDC, Nerul, Navi Mumbai 400706",

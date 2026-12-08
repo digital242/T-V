@@ -67,7 +67,7 @@ export default function RfqForm() {
         requestAnimationFrame(() => summaryRef.current?.focus());
       }
     } catch {
-      setServerMsg("We could not reach the server. Check your connection and try again, or email thermodrain@frpmanholecover.com.");
+      setServerMsg("We could not reach the server. Check your connection and try again, or email info@thermodraintanksandvessels.com.");
       setStatus("error");
       requestAnimationFrame(() => summaryRef.current?.focus());
     }

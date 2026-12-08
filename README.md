@@ -65,7 +65,7 @@ These run only on desktops with a mouse, and not with reduced motion. The normal
 - If `S3_*` is set, files go to object storage and the email links to them. Otherwise they are
   attached to the email.
 - In production without SMTP, the API returns 503 and asks the visitor to email
-  thermodrain@frpmanholecover.com, so no enquiry is silently lost. `MAIL_LOG_ONLY=true` is for
+  info@thermodraintanksandvessels.com, so no enquiry is silently lost. `MAIL_LOG_ONLY=true` is for
   staging only.
 - Serverless hosts limit request bodies (Vercel: 4.5 MB). For 25 MB uploads there, switch to
   presigned direct-to-S3 uploads, or host on a Node server.

@@ -10,7 +10,7 @@ export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   if (!rateLimit(`rfq:${clientIp(req)}`, 5)) {
-    return NextResponse.json({ ok: false, message: "Too many requests. Please wait a few minutes, or email thermodrain@frpmanholecover.com." }, { status: 429 });
+    return NextResponse.json({ ok: false, message: "Too many requests. Please wait a few minutes, or email info@thermodraintanksandvessels.com." }, { status: 429 });
   }
   let form: FormData;
   try {
@@ -29,7 +29,7 @@ export async function POST(req: Request) {
 
   if (process.env.NODE_ENV === "production" && !mailConfigured() && !logOnly()) {
     console.error("[rfq] SMTP is not configured; enquiry not delivered");
-    return NextResponse.json({ ok: false, message: "Our enquiry form is temporarily unavailable. Please email thermodrain@frpmanholecover.com." }, { status: 503 });
+    return NextResponse.json({ ok: false, message: "Our enquiry form is temporarily unavailable. Please email info@thermodraintanksandvessels.com." }, { status: 503 });
   }
 
   const productName = products.find((p) => p.slug === get("product"))?.name ?? (get("product") === "other" ? "Other" : get("product"));
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
     await sendAutoReply(get("email"), get("name"), "rfq").catch((e) => logError("[rfq] auto-reply failed", e));
   } catch (e) {
     logError("[rfq] delivery failed", e);
-    return NextResponse.json({ ok: false, message: "We could not send your request. Please try again, or email thermodrain@frpmanholecover.com." }, { status: 502 });
+    return NextResponse.json({ ok: false, message: "We could not send your request. Please try again, or email info@thermodraintanksandvessels.com." }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
 }
