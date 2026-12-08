@@ -22,7 +22,12 @@ function fromAddress() {
   return RFQ_TO;
 }
 
-const env = (k: string) => (process.env[k] || "").trim();
+const env = (k: string) => {
+  const v = (process.env[k] || "").trim();
+  // An address whose domain has no dot (e.g. "info@thermodraintanksandvessels") is missing ".com".
+  if (k === "SMTP_USER" && /^[^@\s]+@[^.@\s]+$/.test(v)) return `${v}.com`;
+  return v;
+};
 
 /** Non-secret connection settings, for error logs. */
 export function smtpSummary() {
