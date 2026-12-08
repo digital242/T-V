@@ -1,3 +1,4 @@
+import { logError } from "@/lib/log";
 import { NextResponse } from "next/server";
 import { logOnly, mailConfigured, sendAutoReply, sendNotification } from "@/lib/mail";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -36,9 +37,9 @@ export async function POST(req: Request) {
         ["Message", get("message")],
       ],
     });
-    await sendAutoReply(get("email"), get("name"), "contact").catch(() => {});
+    await sendAutoReply(get("email"), get("name"), "contact").catch((e) => logError("[contact] auto-reply failed", e));
   } catch (e) {
-    console.error("[contact] delivery failed", e);
+    logError("[contact] delivery failed", e);
     return NextResponse.json({ ok: false, message: "We could not send your message. Please email thermodrain@frpmanholecover.com." }, { status: 502 });
   }
   return NextResponse.json({ ok: true });
