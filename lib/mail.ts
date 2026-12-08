@@ -12,6 +12,16 @@ export function logOnly() {
   return process.env.MAIL_LOG_ONLY === "true";
 }
 
+/**
+ * Sender address. Gmail only sends "from" the account that logs in, so by default
+ * use SMTP_USER (e.g. digital@frpmanholecover.com) with the company name in front.
+ */
+function fromAddress() {
+  if (process.env.MAIL_FROM) return process.env.MAIL_FROM;
+  if (process.env.SMTP_USER) return `"THERMODRAIN Tanks & Vessels" <${process.env.SMTP_USER}>`;
+  return RFQ_TO;
+}
+
 function transport() {
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST,
@@ -47,7 +57,7 @@ export async function sendNotification(opts: { subject: string; rows: [string, s
     return;
   }
   await transport().sendMail({
-    from: process.env.MAIL_FROM || RFQ_TO,
+    from: fromAddress(),
     to: RFQ_TO,
     replyTo: opts.replyTo,
     subject: opts.subject,
@@ -67,7 +77,7 @@ export async function sendAutoReply(to: string, name: string, kind: "rfq" | "con
     return;
   }
   await transport().sendMail({
-    from: process.env.MAIL_FROM || RFQ_TO,
+    from: fromAddress(),
     to,
     replyTo: RFQ_TO,
     subject: kind === "rfq" ? "We have received your request for quotation" : "We have received your message",
