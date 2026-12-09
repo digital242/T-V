@@ -14,7 +14,7 @@ export default function Logo({ tone = "navy", width = 168 }: { tone?: "navy" | "
         alt="THERMODRAIN®"
         width={width}
         height={h}
-        priority
+        priority={tone === "navy"}
         className="block h-auto w-full"
       />
       <span aria-hidden="true" className="mt-[5%] flex h-[2px] w-[92%]">

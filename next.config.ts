@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 31536000,
   },
   experimental: {
+    // Inline the (small) stylesheet into the HTML: no render-blocking CSS request.
+    inlineCss: true,
     serverActions: { bodySizeLimit: "26mb" },
   },
   async headers() {

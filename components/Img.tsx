@@ -55,7 +55,8 @@ export default function Img({
         fill
         sizes={sizes}
         priority={priority}
-        quality={80}
+        fetchPriority={priority ? "high" : undefined}
+        quality={priority ? 80 : 72}
         onLoad={() => setLoaded(true)}
         data-loaded={priority || loaded ? "true" : "false"}
         className={`${priority ? "" : "img-fade"} ${fit === "cover" ? "object-cover" : "object-contain"} ${
