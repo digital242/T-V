@@ -44,7 +44,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <ProductOpener product={p} />
 
       <header data-reveal className="wrap grid-12 mt-10 gap-y-6 lg:mt-14">
-        <h1 className="col-span-12 lg:col-span-4">{p.name}</h1>
+        <h1 data-vt-name style={{ viewTransitionName: "product-title" }} className="col-span-12 lg:col-span-4">
+          {p.name}
+        </h1>
         <div className="col-span-12 space-y-4 lg:col-span-7 lg:col-start-6 lg:pt-3">
           {p.intro.map((t, i) => (
             <p key={i} className={i === 0 ? "lead" : ""}>

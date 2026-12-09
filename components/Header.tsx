@@ -203,7 +203,8 @@ export default function Header() {
                   id={megaId}
                   ref={megaPanel}
                   onKeyDown={onPanelKeyDown}
-                  hidden={!megaOpen}
+                  data-open={megaOpen}
+                  inert={!megaOpen}
                   className="mega-panel absolute inset-x-0 top-full border-b border-rule bg-white"
                 >
                   <div className="wrap py-8">
@@ -266,11 +267,15 @@ export default function Header() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
               aria-label="Open menu"
-              onClick={() => setMobileOpen(true)}
+              onClick={(e) => {
+                // Origin awareness: the menu grows out of this button.
+                const r = e.currentTarget.getBoundingClientRect();
+                mobilePanel.current?.style.setProperty("--ox", `${r.left + r.width / 2}px`);
+                mobilePanel.current?.style.setProperty("--oy", `${r.top + r.height / 2}px`);
+                setMobileOpen(true);
+              }}
             >
-              <svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true">
-                <path d="M0 1h24M0 8h24M0 15h24" stroke="currentColor" strokeWidth="1.75" />
-              </svg>
+              <MorphIcon open={false} />
             </button>
           </div>
         </div>
@@ -283,7 +288,8 @@ export default function Header() {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        hidden={!mobileOpen}
+        data-open={mobileOpen}
+        inert={!mobileOpen}
         className="fixed inset-0 z-[60] overflow-y-auto bg-white lg:hidden"
       >
         <div className="wrap flex h-[72px] items-center justify-between border-b border-rule">
@@ -299,9 +305,8 @@ export default function Header() {
               mobileBtn.current?.focus();
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M2 2l16 16M18 2L2 18" stroke="currentColor" strokeWidth="1.75" />
-            </svg>
+            {/* Morph: the same three lines fold into a cross as the menu opens. */}
+            <MorphIcon open={mobileOpen} />
           </button>
         </div>
         <nav aria-label="Mobile" className="wrap pb-28 pt-6">
@@ -341,5 +346,15 @@ export default function Header() {
         </nav>
       </div>
     </>
+  );
+}
+
+function MorphIcon({ open }: { open: boolean }) {
+  return (
+    <span aria-hidden="true" className="morph-icon" data-open={open}>
+      <span />
+      <span />
+      <span />
+    </span>
   );
 }

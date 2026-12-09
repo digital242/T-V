@@ -41,23 +41,75 @@ export default function RefSetBlock({
   const tileRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const lastTrigger = useRef<HTMLElement | null>(null);
   const hlTimer = useRef<number | undefined>(undefined);
+  const [dir, setDir] = useState<1 | -1 | 0>(0);
+  const stage = useRef<HTMLDivElement>(null);
 
   const show = useCallback((i: number, trigger?: HTMLElement | null) => {
     lastTrigger.current = trigger ?? (document.activeElement as HTMLElement);
+    setDir(0);
     setOpen(i);
   }, []);
 
   useEffect(() => {
     const d = dialogRef.current;
     if (!d) return;
-    if (open !== null && !d.open) d.showModal();
+    if (open !== null && !d.open) {
+      d.showModal();
+      // Origin awareness: the lightbox grows out of the photo that was clicked.
+      const t = lastTrigger.current?.getBoundingClientRect();
+      if (t && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const r = d.getBoundingClientRect();
+        d.style.transformOrigin = `${t.left + t.width / 2 - r.left}px ${t.top + t.height / 2 - r.top}px`;
+        d.animate(
+          [
+            { transform: `scale(${Math.max(0.2, t.width / r.width)})`, opacity: 0 },
+            { transform: "none", opacity: 1 },
+          ],
+          { duration: 360, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)" }
+        );
+      }
+    }
     if (open === null && d.open) d.close();
   }, [open]);
 
   const step = useCallback(
-    (dir: 1 | -1) => setOpen((o) => (o === null ? o : (o + dir + entries.length) % entries.length)),
+    (d: 1 | -1) => {
+      setDir(d);
+      setOpen((o) => (o === null ? o : (o + d + entries.length) % entries.length));
+    },
     [entries.length]
   );
+
+  // Swipe or drag the photo: it follows the finger; a quick flick or a long pull changes photo
+  // (fling), a short pull springs back.
+  const swipe = useRef({ x: 0, t: 0, dx: 0, id: -1 });
+  const onStageDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    swipe.current = { x: e.clientX, t: performance.now(), dx: 0, id: e.pointerId };
+    stage.current?.setPointerCapture(e.pointerId);
+    stage.current?.classList.remove("band-back");
+  };
+  const onStageMove = (e: React.PointerEvent) => {
+    if (swipe.current.id !== e.pointerId) return;
+    swipe.current.dx = e.clientX - swipe.current.x;
+    const img = stage.current?.querySelector<HTMLElement>("img");
+    if (img) img.style.transform = `translateX(${swipe.current.dx}px)`;
+  };
+  const onStageUp = (e: React.PointerEvent) => {
+    if (swipe.current.id !== e.pointerId) return;
+    const { dx, t } = swipe.current;
+    swipe.current.id = -1;
+    const v = dx / Math.max(1, performance.now() - t); // px per ms
+    const img = stage.current?.querySelector<HTMLElement>("img");
+    if (Math.abs(dx) > 80 || (Math.abs(v) > 0.45 && Math.abs(dx) > 20)) {
+      if (img) img.style.transform = "";
+      step(dx < 0 ? 1 : -1);
+    } else if (img) {
+      img.classList.add("band-back");
+      img.style.transform = "";
+      window.setTimeout(() => img.classList.remove("band-back"), 520);
+    }
+  };
 
   const onDialogKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight") {
@@ -212,14 +264,22 @@ export default function RefSetBlock({
                 </svg>
               </button>
             </div>
-            <div className="relative flex items-center justify-center bg-panel px-12 py-6">
-              <LightboxImage file={current.item.image} alt={altFor(current.item)} />
-              <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="absolute left-1 top-1/2 flex h-12 w-10 -translate-y-1/2 items-center justify-center bg-white text-navy">
+            <div
+              ref={stage}
+              onPointerDown={onStageDown}
+              onPointerMove={onStageMove}
+              onPointerUp={onStageUp}
+              onPointerCancel={onStageUp}
+              className="relative flex touch-pan-y select-none items-center justify-center overflow-hidden bg-panel px-14 py-6"
+            >
+              <LightboxImage file={current.item.image} alt={altFor(current.item)} dir={dir} />
+              {/* Fitts's law: the whole left and right edges are the previous / next targets. */}
+              <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className="press absolute inset-y-0 left-0 flex w-14 items-center justify-center text-navy hover:bg-white/60">
                 <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">
                   <path d="M8.5 1L2 8l6.5 7" fill="none" stroke="currentColor" strokeWidth="1.6" />
                 </svg>
               </button>
-              <button type="button" onClick={() => step(1)} aria-label="Next photo" className="absolute right-1 top-1/2 flex h-12 w-10 -translate-y-1/2 items-center justify-center bg-white text-navy">
+              <button type="button" onClick={() => step(1)} aria-label="Next photo" className="press absolute inset-y-0 right-0 flex w-14 items-center justify-center text-navy hover:bg-white/60">
                 <svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">
                   <path d="M1.5 1L8 8l-6.5 7" fill="none" stroke="currentColor" strokeWidth="1.6" />
                 </svg>
@@ -244,7 +304,7 @@ export default function RefSetBlock({
   );
 }
 
-function LightboxImage({ file, alt }: { file: string; alt: string }) {
+function LightboxImage({ file, alt, dir }: { file: string; alt: string; dir: 1 | -1 | 0 }) {
   const m = meta(file);
   // Never upscale beyond the native width; cap height to the viewport.
   return (
@@ -257,7 +317,9 @@ function LightboxImage({ file, alt }: { file: string; alt: string }) {
       sizes={`(max-width: 1100px) 90vw, ${m.width}px`}
       placeholder="blur"
       blurDataURL={m.blur}
-      className="photo-swap h-auto max-h-[68vh] w-auto max-w-full object-contain"
+      draggable={false}
+      // Origin awareness: the next photo slides in from the side it is coming from.
+      className={`${dir === 1 ? "photo-from-right" : dir === -1 ? "photo-from-left" : "photo-swap"} h-auto max-h-[68vh] w-auto max-w-full object-contain`}
       style={{ maxWidth: Math.min(m.width, 1000) }}
     />
   );

@@ -11,6 +11,8 @@ import CursorFX from "@/components/CursorFX";
 import { SITE_URL } from "@/data/site";
 import { localBusinessLd, organizationLd, websiteLd } from "@/lib/seo";
 import WebMcp from "@/components/WebMcp";
+import NavProgress from "@/components/NavProgress";
+import MobileCta from "@/components/MobileCta";
 
 const inter = localFont({
   src: "./fonts/inter-latin-wght-normal.woff2",
@@ -43,11 +45,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{`.img-fade{opacity:1!important}`}</style>
         </noscript>
+        <NavProgress />
         <Header />
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
         <Footer />
+        <MobileCta />
         <WhatsAppButton />
         <Analytics />
         <RevealObserver />

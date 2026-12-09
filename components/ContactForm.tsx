@@ -3,12 +3,15 @@
 import { useRef, useState } from "react";
 import { track } from "@/lib/analytics";
 import { EMAIL_RE } from "@/lib/rfq-schema";
+import { wait } from "@/lib/xhr";
+import { SendSteps, SuccessTick } from "./FormFeedback";
 
 export default function ContactForm() {
   const ref = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [msg, setMsg] = useState("");
+  const [phase, setPhase] = useState(0);
 
   const validate = (fd: FormData) => {
     const e: Record<string, string> = {};
@@ -30,10 +33,15 @@ export default function ContactForm() {
       return;
     }
     setStatus("sending");
+    setPhase(0);
     try {
+      await wait(300);
+      setPhase(1);
       const res = await fetch("/enquiry/contact", { method: "POST", body: fd });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
+        setPhase(2);
+        await wait(300);
         track("contact_submit");
         setStatus("done");
       } else {
@@ -50,7 +58,8 @@ export default function ContactForm() {
   if (status === "done")
     return (
       <div role="status" className="border-t-2 border-navy pt-6">
-        <h3>Thank you, your message has been sent</h3>
+        <SuccessTick />
+        <h3 className="mt-4">Thank you, your message has been sent</h3>
         <p className="mt-3">We will get back to you shortly.</p>
       </div>
     );
@@ -123,6 +132,7 @@ export default function ContactForm() {
       <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
         {status === "sending" ? "Sending…" : "Send message"}
       </button>
+      {status === "sending" && <SendSteps current={phase} steps={["Checking your message", "Sending it to our sales team"]} />}
     </form>
   );
 }

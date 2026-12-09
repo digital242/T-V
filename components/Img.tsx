@@ -42,7 +42,7 @@ export default function Img({
   const aspect = ratio ?? `${m.width}/${m.height}`;
   return (
     <div
-      className={`relative overflow-hidden ${frame ? "border border-rule bg-white" : "bg-panel"} ${className}`}
+      className={`relative overflow-hidden ${frame ? "border border-rule bg-white" : "bg-panel"} ${fit === "contain" && !loaded && !priority ? "skeleton" : ""} ${className}`}
       style={{
         aspectRatio: aspect,
         backgroundImage: fit === "cover" && !loaded ? `url("${m.blur}")` : undefined,

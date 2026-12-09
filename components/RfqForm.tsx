@@ -5,6 +5,8 @@ import { products } from "@/data/products";
 import { mocOptions } from "@/data/site";
 import { track } from "@/lib/analytics";
 import { ALLOWED_EXT, MAX_TOTAL_BYTES, validateRfq } from "@/lib/rfq-schema";
+import { postForm, wait } from "@/lib/xhr";
+import { SendSteps, SuccessTick } from "./FormFeedback";
 
 type Errors = Record<string, string>;
 
@@ -18,6 +20,9 @@ export default function RfqForm() {
   const [serverMsg, setServerMsg] = useState("");
   const [files, setFiles] = useState<File[]>([]);
   const [product, setProduct] = useState("");
+  const [phase, setPhase] = useState(0);
+  const [pct, setPct] = useState(0);
+  const [errorPulse, setErrorPulse] = useState(0);
 
   // Pre-select the product from ?product=slug (set by product-page RFQ bands)
   useEffect(() => {
@@ -46,6 +51,7 @@ export default function RfqForm() {
     const { fd, errs } = collect();
     setErrors(errs);
     if (Object.keys(errs).length) {
+      setErrorPulse((n) => n + 1); // change blindness: the summary nudges each time, even if it was already there
       requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
@@ -53,10 +59,20 @@ export default function RfqForm() {
     files.forEach((f) => fd.append("files", f, f.name));
     setStatus("sending");
     setServerMsg("");
+    // Labor illusion: show each real step (check, upload with %, send) as it happens.
+    setPhase(0);
+    setPct(0);
     try {
-      const res = await fetch("/enquiry/rfq", { method: "POST", body: fd });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
+      await wait(350);
+      setPhase(1);
+      const { ok, data } = await postForm("/enquiry/rfq", fd, (share) => {
+        setPct(Math.round(share * 100));
+        if (share >= 1) setPhase(2);
+      });
+      setPhase(2);
+      if (ok && data.ok) {
+        setPhase(3);
+        await wait(350);
         track("rfq_submit", { product_type: String(fd.get("product")), moc: String(fd.get("moc") || "") });
         setStatus("done");
         window.scrollTo({ top: 0 });
@@ -64,6 +80,7 @@ export default function RfqForm() {
         if (data.errors) setErrors(data.errors);
         setServerMsg(data.message || "Please check the highlighted fields.");
         setStatus("error");
+        setErrorPulse((n) => n + 1);
         requestAnimationFrame(() => summaryRef.current?.focus());
       }
     } catch {
@@ -87,13 +104,25 @@ export default function RfqForm() {
 
   if (status === "done") {
     return (
+      // Peak-end rule: the last thing a buyer sees is a clear, confident finish and what happens next.
       <div className="border-t-2 border-navy pt-8" role="status">
-        <h2 ref={thanksRef} tabIndex={-1} className="outline-none">
+        <SuccessTick />
+        <h2 ref={thanksRef} tabIndex={-1} className="mt-5 outline-none">
           Thank you, your request has been sent
         </h2>
-        <p className="mt-4 measure">
-          Our engineering team will review your requirements and respond with a design and quotation. A confirmation has been sent to your email address.
-        </p>
+        <p className="mt-4 measure">A confirmation has been sent to your email address.</p>
+        <h3 className="mt-8 text-[16px]">What happens next</h3>
+        <ol className="mt-3 max-w-[60ch] space-y-3 border-l-2 border-yellow pl-5 text-[15px]">
+          <li>
+            <span className="font-semibold text-navy">1.</span> Our engineering team reviews your process data and drawings.
+          </li>
+          <li>
+            <span className="font-semibold text-navy">2.</span> We prepare a design and quotation for your application.
+          </li>
+          <li>
+            <span className="font-semibold text-navy">3.</span> We send it to you by email, and call if anything needs clarifying.
+          </li>
+        </ol>
         <button
           type="button"
           className="text-link mt-6"
@@ -123,7 +152,7 @@ export default function RfqForm() {
       {...{ toolname: "request_quotation", tooldescription: "Request a quotation for corrosion-resistant process equipment from THERMODRAIN. Include product, media, temperature, pressure and attach drawings." }}
     >
       {(errKeys.length > 0 || (status === "error" && serverMsg)) && (
-        <div ref={summaryRef} tabIndex={-1} role="alert" className="mb-10 border-l-2 border-red bg-panel px-5 py-4 outline-none">
+        <div key={errorPulse} ref={summaryRef} tabIndex={-1} role="alert" className="nudge mb-10 border-l-2 border-red bg-panel px-5 py-4 outline-none">
           <p className="font-semibold text-ink">{errKeys.length ? "There is a problem with your request" : serverMsg}</p>
           {errKeys.length > 0 && (
             <ul className="mt-2 space-y-1 text-[14px]">
@@ -248,7 +277,8 @@ export default function RfqForm() {
         {files.length > 0 && (
           <ul className="mt-4 border-t border-rule text-[14px]" aria-label="Selected files">
             {files.map((f) => (
-              <li key={f.name + f.size} className="flex items-center justify-between gap-4 border-b border-rule py-2">
+              // Change blindness: a file that was just added flashes yellow for a moment.
+              <li key={f.name + f.size} className="flash-change flex items-center justify-between gap-4 border-b border-rule py-2">
                 <span className="truncate">{f.name}</span>
                 <span className="flex shrink-0 items-center gap-4">
                   <span className="tnum text-grey">{(f.size / 1048576).toFixed(2)} MB</span>
@@ -293,11 +323,23 @@ export default function RfqForm() {
       <div className="mt-10 flex flex-wrap items-center gap-6">
         <button type="submit" className="btn btn-primary min-w-[200px] disabled:opacity-60" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send request"}
+          {status !== "sending" && (
+            <span aria-hidden="true" className="btn-arrow">
+              →
+            </span>
+          )}
         </button>
-        <p className="caption" aria-live="polite">
-          {status === "sending" ? "Uploading and sending your request" : ""}
-        </p>
       </div>
+      {status === "sending" && (
+        <SendSteps
+          current={phase}
+          steps={[
+            "Checking your details",
+            files.length ? `Uploading ${files.length} ${files.length === 1 ? "file" : "files"} (${(total / 1048576).toFixed(1)} MB) · ${pct}%` : "Packing your process data",
+            "Sending to our engineering team",
+          ]}
+        />
+      )}
     </form>
   );
 }

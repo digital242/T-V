@@ -442,20 +442,7 @@ html.js-reveal [data-reveal] {
     opacity: 1;
   }
 }
-.mega-panel:not([hidden]) {
-  animation: drop-in 220ms var(--ease-out) both;
-}
-.mega-panel:not([hidden]) li {
-  animation: rise-in 360ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 25ms + 60ms);
-}
-#mobile-menu:not([hidden]) {
-  animation: fade-in 200ms var(--ease-out) both;
-}
-#mobile-menu:not([hidden]) nav li {
-  animation: rise-in 380ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 22ms + 80ms);
-}
+/* Menus: see "Origin awareness + Interruptible motion" further down. */
 
 /* 5. Lightbox: backdrop fades, card grows in, photos cross-fade -------------- */
 @keyframes pop-in {
@@ -467,9 +454,6 @@ html.js-reveal [data-reveal] {
     opacity: 1;
     transform: none;
   }
-}
-dialog.lightbox[open] {
-  animation: pop-in 260ms var(--ease-out) both;
 }
 dialog.lightbox[open]::backdrop {
   animation: fade-in 260ms var(--ease-out) both;
@@ -583,6 +567,10 @@ dialog.lightbox[open]::backdrop {
 }
 .btn:disabled::before {
   display: none;
+}
+.btn-primary:disabled {
+  color: #fff;
+  cursor: progress;
 }
 
 /* 8. Follower ring ------------------------------------------------------------
@@ -713,5 +701,424 @@ dialog.lightbox[open]::backdrop {
   }
   .cursor-ring {
     display: none !important;
+  }
+}
+
+/* ==========================================================================
+   UX & motion principles (added Dec 2026)
+   Each block names the principle it applies. All of it is switched off for
+   people who ask for reduced motion (see the block at the end).
+   ========================================================================== */
+
+:root {
+  /* A spring that overshoots a little and settles: used for squash, exaggeration and snap-backs. */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 1. Rolling numbers: each digit is a column 0–9 that rolls to its value. */
+.roll {
+  display: inline-flex;
+  align-items: flex-start;
+  overflow: hidden;
+  line-height: 1;
+  height: 1em;
+  vertical-align: bottom;
+}
+.roll-col {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  height: 10em;
+  transform: translateY(calc(var(--digit, 0) * -10%));
+  transition: transform 1100ms var(--ease-out);
+  transition-delay: calc(var(--col, 0) * 90ms);
+}
+.roll-col > span {
+  flex-shrink: 0;
+  height: 1em;
+  line-height: 1;
+}
+html.js-reveal .roll:not([data-rolled]) .roll-col {
+  transform: translateY(0);
+}
+
+/* 4. Shared element transition: a product photo and title fly from the tile into the product page. */
+::view-transition-group(product-hero),
+::view-transition-group(product-title) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-in-out);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+::view-transition-old(product-hero),
+::view-transition-new(product-hero) {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 5. Origin awareness + 17. Interruptible motion.
+   Menus use transitions (not one-shot keyframes), so closing half-way through
+   opening simply reverses from where it is. */
+.mega-panel {
+  transform-origin: top center;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+.mega-panel[data-open="false"] {
+  opacity: 0;
+  transform: translateY(-8px) scaleY(0.98);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    visibility 0s linear 200ms;
+}
+.mega-panel li {
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 22ms + 40ms);
+}
+.mega-panel[data-open="false"] li {
+  opacity: 0;
+  transform: translateY(6px);
+  transition-delay: 0ms;
+}
+/* Mobile menu grows out of the menu button as a circle, and shrinks back into it. */
+#mobile-menu {
+  clip-path: circle(150% at var(--ox, 100%) var(--oy, 0%));
+  transition:
+    clip-path 520ms var(--ease-in-out),
+    visibility 0s linear 0s;
+}
+#mobile-menu[data-open="false"] {
+  clip-path: circle(0px at var(--ox, 100%) var(--oy, 0%));
+  visibility: hidden;
+  transition:
+    clip-path 420ms var(--ease-in-out),
+    visibility 0s linear 420ms;
+}
+#mobile-menu nav li {
+  transition:
+    opacity 320ms var(--ease-out),
+    transform 320ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 18ms + 120ms);
+}
+#mobile-menu[data-open="false"] nav li {
+  opacity: 0;
+  transform: translateY(10px);
+  transition-delay: 0ms;
+}
+
+/* 6. Morph: the three menu lines turn into a cross (and back). */
+.morph-icon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 16px;
+}
+.morph-icon > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.75px;
+  background: currentColor;
+  transition:
+    transform 380ms var(--ease-in-out),
+    opacity 200ms var(--ease-out);
+}
+.morph-icon > span:nth-child(1) {
+  top: 0;
+}
+.morph-icon > span:nth-child(2) {
+  top: 7px;
+}
+.morph-icon > span:nth-child(3) {
+  top: 14px;
+}
+.morph-icon[data-open="true"] > span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.morph-icon[data-open="true"] > span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.morph-icon[data-open="true"] > span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* 8. Squash and stretch: pressed buttons squash fast, then spring back. */
+.squash {
+  transition: transform 520ms var(--ease-spring);
+}
+.squash:active {
+  transform: scale(1.1, 0.88);
+  transition-duration: 90ms;
+}
+/* 11. Doherty threshold: every press answers instantly, well under 400 ms. */
+.btn:active {
+  transform: scale(0.97);
+  transition-duration: 60ms;
+}
+.press {
+  transition: transform 300ms var(--ease-spring);
+}
+.press:active {
+  transform: scale(0.985);
+  transition-duration: 80ms;
+}
+
+/* 11. Doherty threshold: a thin bar shows a page change has started if it takes over 120 ms. */
+.nav-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  height: 3px;
+  background: var(--yellow);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.nav-progress[data-state="loading"] {
+  opacity: 1;
+  transform: scaleX(0.8);
+  transition:
+    transform 6s cubic-bezier(0.1, 0.8, 0.2, 1),
+    opacity 120ms linear;
+}
+.nav-progress[data-state="done"] {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 300ms linear 200ms;
+}
+
+/* 12. Anticipation: the arrow pulls back a touch before it shoots forward. */
+@keyframes anticipate {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(4px);
+  }
+}
+.btn:hover .btn-arrow,
+.btn:focus-visible .btn-arrow {
+  transform: translateX(4px);
+  animation: anticipate 420ms var(--ease-out);
+}
+.group:hover .tile-arrow {
+  animation: anticipate 420ms var(--ease-out);
+}
+
+/* 13. Skeleton screens: a soft shimmer while photos and pages load. */
+@keyframes shimmer {
+  from {
+    background-position: 150% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(100deg, var(--panel) 30%, #fff 50%, var(--panel) 70%) var(--panel);
+  background-size: 200% 100%;
+  animation: shimmer 1400ms linear infinite;
+}
+
+/* 9. Rubber banding + 19. Fling: drag targets show a grab cursor; snap-backs use the spring. */
+.drag-scroll {
+  cursor: grab;
+}
+.drag-scroll[data-dragging="true"] {
+  cursor: grabbing;
+  user-select: none;
+}
+.drag-scroll[data-dragging="true"] a {
+  pointer-events: none;
+}
+.band-back {
+  transition: transform 520ms var(--ease-spring);
+}
+
+/* Lightbox: photos slide in from the side they came from (origin awareness). */
+@keyframes from-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.photo-from-right {
+  animation: from-right 320ms var(--ease-out) both;
+}
+.photo-from-left {
+  animation: from-left 320ms var(--ease-out) both;
+}
+
+/* 3. Exaggeration + 18. Peak-end rule: a confident tick when a form is sent. */
+.success-tick circle {
+  stroke-dasharray: 152;
+  stroke-dashoffset: 152;
+  animation: draw 600ms var(--ease-out) forwards;
+}
+.success-tick path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: draw 380ms var(--ease-out) 480ms forwards;
+}
+.success-tick {
+  animation: tick-pop 720ms var(--ease-spring) 420ms both;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes tick-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 10. Labor illusion: the steps of sending, ticked off one by one. */
+.send-step {
+  transition:
+    opacity 240ms var(--ease-out),
+    color 240ms var(--ease-out);
+}
+.send-step[data-state="todo"] {
+  opacity: 0.45;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spinner {
+  animation: spin 800ms linear infinite;
+}
+
+/* 16. Change blindness: whatever just changed gets a short yellow flash. */
+@keyframes flash-change {
+  0% {
+    background-color: rgba(254, 203, 0, 0.45);
+  }
+  100% {
+    background-color: rgba(254, 203, 0, 0);
+  }
+}
+.flash-change {
+  animation: flash-change 1400ms var(--ease-out);
+}
+@keyframes nudge {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+.nudge {
+  animation: nudge 420ms var(--ease-out);
+}
+
+/* 14. Fitts's law + 15. Von Restorff: one big, bright, thumb-reach "Request a quote" bar on phones. */
+.mobile-cta {
+  transition:
+    transform 420ms var(--ease-spring),
+    opacity 240ms var(--ease-out);
+}
+.mobile-cta[data-show="false"] {
+  transform: translateY(140%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roll-col,
+  html.js-reveal .roll:not([data-rolled]) .roll-col {
+    transition: none;
+  }
+  .mega-panel,
+  .mega-panel li,
+  #mobile-menu,
+  #mobile-menu nav li,
+  .morph-icon > span,
+  .squash,
+  .press,
+  .mobile-cta,
+  .band-back,
+  .send-step,
+  .nav-progress {
+    transition: none !important;
+  }
+  .btn:hover .btn-arrow,
+  .group:hover .tile-arrow,
+  .skeleton,
+  .success-tick,
+  .success-tick circle,
+  .success-tick path,
+  .flash-change,
+  .nudge,
+  .photo-from-right,
+  .photo-from-left,
+  .spinner {
+    animation: none !important;
+  }
+  .success-tick circle,
+  .success-tick path {
+    stroke-dashoffset: 0;
+  }
+  .squash:active,
+  .btn:active,
+  .press:active {
+    transform: none;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

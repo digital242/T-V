@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Img from "./Img";
+import RollingNumber from "./RollingNumber";
 import { altFor, type ProjectCard } from "@/data/products";
 import { isCutout } from "@/lib/img";
 import { useIndicator } from "@/lib/use-indicator";
@@ -50,7 +51,11 @@ export default function ProjectsGallery({ cards, filters }: { cards: ProjectCard
 
   return (
     <>
-      <div role="tablist" aria-label="Filter projects by product" className="relative flex flex-wrap gap-x-6 gap-y-1 border-b border-rule">
+      <div
+        role="tablist"
+        aria-label="Filter projects by product"
+        className="relative -mx-6 flex snap-x snap-mandatory gap-x-6 gap-y-1 overflow-x-auto border-b border-rule px-6 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+      >
         {filters.map((f, i) => {
           const on = f.key === active;
           return (
@@ -67,7 +72,7 @@ export default function ProjectsGallery({ cards, filters }: { cards: ProjectCard
               tabIndex={on ? 0 : -1}
               onClick={() => select(f.key)}
               onKeyDown={(e) => onKey(e, i)}
-              className={`relative -mb-px py-3 text-[15px] transition-colors ${on ? "font-semibold text-navy" : "text-grey hover:text-navy"}`}
+              className={`relative -mb-px shrink-0 snap-start py-3 text-[15px] transition-colors ${on ? "font-semibold text-navy" : "text-grey hover:text-navy"}`}
             >
               {f.label}
               <span className="tnum ml-1.5 text-[12px] text-grey">{counts[f.key] ?? 0}</span>
@@ -87,6 +92,13 @@ export default function ProjectsGallery({ cards, filters }: { cards: ProjectCard
       <div id="projects-panel" role="tabpanel" aria-labelledby={`tab-${active}`} tabIndex={0} className="mt-10 outline-none">
         <p className="sr-only" aria-live="polite">
           {visible.length} projects shown
+        </p>
+        {/* Change blindness: the count rolls to its new value and flashes, so the change is noticed. */}
+        <p aria-hidden="true" className="caption relative -mt-4 mb-6 inline-block px-1">
+          <span key={active} className="flash-change absolute inset-0" />
+          <span className="relative">
+            Showing <RollingNumber value={visible.length} className="font-semibold text-navy" /> {visible.length === 1 ? "project" : "projects"}
+          </span>
         </p>
         {/* key={active}: a new filter makes a fresh list, so every card plays its entry animation.
             --i staggers the first rows; after 12 cards they all come in together. */}

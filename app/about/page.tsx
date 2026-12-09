@@ -2,6 +2,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import Img from "@/components/Img";
 import RfqBand from "@/components/RfqBand";
 import { aboutFacts, aboutText, brand, mission, vision } from "@/data/site";
+import RollingNumber from "@/components/RollingNumber";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -44,7 +45,9 @@ export default function AboutPage() {
           {aboutFacts.map((f, i) => (
             <div key={f.label} className={`py-6 ${i % 2 === 1 ? "border-l border-rule pl-6" : ""} ${i === 2 ? "border-t border-rule lg:border-l lg:border-t-0 lg:pl-6" : ""} ${i === 3 ? "border-t lg:border-t-0" : ""}`}>
               <dt className="caption">{f.label}</dt>
-              <dd className="tnum mt-1 text-[34px] font-semibold leading-none tracking-[-0.02em] text-navy">{f.value}</dd>
+              <dd className="tnum mt-1 text-[34px] font-semibold leading-none tracking-[-0.02em] text-navy">
+                <RollingNumber value={f.value} />
+              </dd>
             </div>
           ))}
         </dl>

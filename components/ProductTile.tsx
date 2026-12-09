@@ -1,4 +1,4 @@
-import Link from "next/link";
+import TransitionLink from "./TransitionLink";
 import Img from "./Img";
 import type { Product } from "@/data/products";
 
@@ -18,9 +18,9 @@ export default function ProductTile({
 }) {
   const H = headingLevel === 2 ? "h2" : "h3";
   return (
-    <Link href={`/products/${product.slug}`} data-cursor="Open" className="group block">
+    <TransitionLink href={`/products/${product.slug}`} data-cursor="Open" className="press group block">
       {/* Photo drifts slightly with the mouse (small parallax) and zooms a touch on hover. */}
-      <div data-parallax className="small relative overflow-hidden">
+      <div data-parallax data-vt="image" className="small relative overflow-hidden">
         <div className="parallax-layer">
           <Img file={product.thumb} alt="" ratio="4/3" hover sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px" />
         </div>
@@ -30,7 +30,7 @@ export default function ProductTile({
       <div className="border-b border-rule pb-4 pt-4">
         <div className="flex items-baseline gap-3">
           {index !== undefined && <span className="tnum text-[13px] font-semibold text-grey">{String(index).padStart(2, "0")}</span>}
-          <H className="text-[18px] transition-colors group-hover:text-ink">{product.name}</H>
+          <H data-vt="title" className="text-[18px] transition-colors group-hover:text-ink">{product.name}</H>
           <span aria-hidden="true" className="tile-arrow ml-auto text-navy">
             →
           </span>
@@ -40,6 +40,6 @@ export default function ProductTile({
         </p>
         {cta && <span className={`text-link mt-3 inline-block text-[14px] ${index !== undefined ? "ml-[30px]" : ""}`}>View specifications</span>}
       </div>
-    </Link>
+    </TransitionLink>
   );
 }

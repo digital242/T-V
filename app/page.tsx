@@ -3,7 +3,9 @@ import Img from "@/components/Img";
 import ProductTile from "@/components/ProductTile";
 import RfqBand from "@/components/RfqBand";
 import { altFor, getProduct, products } from "@/data/products";
-import { credentials, fea, markets, siteWorkText } from "@/data/site";
+import { aboutFacts, credentials, fea, markets, siteWorkText } from "@/data/site";
+import RollingNumber from "@/components/RollingNumber";
+import DragCarousel from "@/components/DragCarousel";
 import { homeLd, pageMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 
@@ -95,6 +97,20 @@ export default function Home() {
         </ul>
       </section>
 
+      {/* 2b. Facts: the numbers roll into place when they scroll into view. */}
+      <section aria-label="THERMODRAIN in numbers" className="wrap mt-16 lg:mt-20">
+        <dl className="grid grid-cols-2 gap-y-8 lg:grid-cols-4">
+          {aboutFacts.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse border-l-2 border-yellow pl-5">
+              <dt className="caption mt-2">{f.label}</dt>
+              <dd className="tnum text-[40px] font-semibold leading-none tracking-[-0.02em] text-navy lg:text-[52px]">
+                <RollingNumber value={f.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* 3. Product families */}
       <section aria-labelledby="products-title" className="wrap mt-24 lg:mt-32">
         <div data-reveal className="grid-12 items-end gap-y-4">
@@ -164,10 +180,10 @@ export default function Home() {
           </Link>
         </div>
         <div className="wrap mt-10">
-          <ul
+          <DragCarousel
             tabIndex={0}
             data-reveal-stagger
-            aria-label="Reference installations, scroll horizontally"
+            aria-label="Reference installations, scroll or drag horizontally"
             className="-mx-6 flex snap-x snap-mandatory gap-6 overflow-x-auto px-6 pb-6 [scrollbar-width:thin]"
           >
             {highlights.map(({ p, item }, i) => (
@@ -189,7 +205,7 @@ export default function Home() {
                 </figure>
               </li>
             ))}
-          </ul>
+          </DragCarousel>
         </div>
       </section>
 
