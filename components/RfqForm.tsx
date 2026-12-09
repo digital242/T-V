@@ -114,7 +114,14 @@ export default function RfqForm() {
   const total = files.reduce((n, f) => n + f.size, 0);
 
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} onChange={revalidate} aria-describedby="rfq-required-note">
+    <form
+      ref={formRef}
+      noValidate
+      onSubmit={onSubmit}
+      onChange={revalidate}
+      aria-describedby="rfq-required-note"
+      {...{ toolname: "request_quotation", tooldescription: "Request a quotation for corrosion-resistant process equipment from THERMODRAIN. Include product, media, temperature, pressure and attach drawings." }}
+    >
       {(errKeys.length > 0 || (status === "error" && serverMsg)) && (
         <div ref={summaryRef} tabIndex={-1} role="alert" className="mb-10 border-l-2 border-red bg-panel px-5 py-4 outline-none">
           <p className="font-semibold text-ink">{errKeys.length ? "There is a problem with your request" : serverMsg}</p>

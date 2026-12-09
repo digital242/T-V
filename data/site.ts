@@ -34,6 +34,12 @@ export const contact = {
   mapQuery: "24 High, TTC MIDC, Nerul, Navi Mumbai 400706",
 };
 
+/**
+ * Profiles of the same company elsewhere, for structured data (schema.org sameAs).
+ * Add the LinkedIn, YouTube, IndiaMART or other directory URLs here as full links.
+ */
+export const sameAs = ["https://www.instagram.com/thermodrain.frp/", "https://www.frpmanholecover.com"];
+
 export const brochureHref = "/downloads/thermodrain-process-systems-capabilities.pdf";
 /** File name the browser saves the brochure as. */
 export const brochureFileName = "THERMODRAIN-Process-Systems-Capabilities.pdf"; // 39-page capabilities brochure (supplied 8 Dec 2026)

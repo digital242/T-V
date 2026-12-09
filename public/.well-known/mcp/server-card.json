@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "thermodrain-tanks-vessels",
+  "title": "THERMODRAIN Tanks & Vessels",
+  "description": "Read-only information about THERMODRAIN Tanks & Vessels: FRP, dual laminate and fluoropolymer-lined process equipment for corrosive industries, engineering services and contact details.",
+  "websiteUrl": "https://thermodraintanksandvessels.com",
+  "serverInfo": { "name": "thermodrain-tanks-vessels", "title": "THERMODRAIN Tanks & Vessels", "version": "1.0.0" },
+  "endpoint": "https://thermodraintanksandvessels.com/mcp",
+  "transport": { "type": "streamable-http", "endpoint": "https://thermodraintanksandvessels.com/mcp" },
+  "authentication": { "required": false },
+  "capabilities": { "tools": { "listChanged": false } },
+  "tools": [
+    { "name": "list_products", "description": "List product lines with summaries and slugs." },
+    { "name": "get_product", "description": "Full details for one product line as Markdown." },
+    { "name": "get_page", "description": "Any site page as Markdown." },
+    { "name": "get_contact_details", "description": "Office address, phone, email and quote link." }
+  ]
+}

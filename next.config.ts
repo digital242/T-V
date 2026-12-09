@@ -22,6 +22,25 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Point agents at the plain-text site summary and this page's Markdown version (RFC 8288).
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value:
+              '</llms.txt>; rel="describedby"; type="text/plain", </md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json", </sitemap.xml>; rel="sitemap"; type="application/xml"',
+          },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
+      {
+        source: "/:path((?!md|mcp|enquiry|_next|llms\\.txt|robots\\.txt|sitemap\\.xml|.*\\.).+)",
+        headers: [
+          { key: "Link", value: '</llms.txt>; rel="describedby"; type="text/plain", </md/:path>; rel="alternate"; type="text/markdown"' },
+          { key: "Vary", value: "Accept" },
+        ],
+      },
+      {
         // The brochure always downloads, even if the link is opened directly.
         source: "/downloads/thermodrain-process-systems-capabilities.pdf",
         headers: [{ key: "Content-Disposition", value: 'attachment; filename="THERMODRAIN-Process-Systems-Capabilities.pdf"' }],

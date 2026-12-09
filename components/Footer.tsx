@@ -113,7 +113,17 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-2 border-t border-white/20 pt-6 text-[13px] text-white/70 sm:flex-row sm:justify-between">
-          <p>{brand.parentLine}</p>
+          <p>
+            {brand.parentLine}
+            <span aria-hidden="true"> · </span>
+            <Link href="/terms" className="hover:text-white hover:underline">
+              Terms of use
+            </Link>
+            <span aria-hidden="true"> · </span>
+            <Link href="/privacy" className="hover:text-white hover:underline">
+              Privacy
+            </Link>
+          </p>
           <p>© {year} {brand.parent} THERMODRAIN® is a registered trademark.</p>
         </div>
       </div>

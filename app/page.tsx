@@ -4,7 +4,8 @@ import ProductTile from "@/components/ProductTile";
 import RfqBand from "@/components/RfqBand";
 import { altFor, getProduct, products } from "@/data/products";
 import { credentials, fea, markets, siteWorkText } from "@/data/site";
-import { pageMeta } from "@/lib/seo";
+import { homeLd, pageMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
 
 export const metadata = pageMeta({
   title: "FRP Tanks & Process Equipment | THERMODRAIN",
@@ -214,6 +215,9 @@ export default function Home() {
       <div className="mt-24 lg:mt-32">
         <RfqBand />
       </div>
+      {homeLd.map((d) => (
+        <JsonLd key={d["@type"] + ("name" in d ? d.name : "")} data={d} />
+      ))}
     </>
   );
 }

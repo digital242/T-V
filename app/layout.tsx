@@ -9,7 +9,8 @@ import JsonLd from "@/components/JsonLd";
 import RevealObserver from "@/components/RevealObserver";
 import CursorFX from "@/components/CursorFX";
 import { SITE_URL } from "@/data/site";
-import { localBusinessLd, organizationLd } from "@/lib/seo";
+import { localBusinessLd, organizationLd, websiteLd } from "@/lib/seo";
+import WebMcp from "@/components/WebMcp";
 
 const inter = localFont({
   src: "./fonts/inter-latin-wght-normal.woff2",
@@ -53,6 +54,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CursorFX />
         <JsonLd data={organizationLd} />
         <JsonLd data={localBusinessLd} />
+        <JsonLd data={websiteLd} />
+        <WebMcp />
       </body>
     </html>
   );
